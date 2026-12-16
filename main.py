@@ -21,6 +21,8 @@ ENTRY = (
 
 
 def main() -> None:
+    assert 1 <= len(ENTRY) <= 140, "status line must fit the 140-character gate"
+    assert "\n" not in ENTRY, "status line must be a single line"
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
     output_dir.mkdir(parents=True, exist_ok=True)
 
